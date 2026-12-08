@@ -1,0 +1,42 @@
+# Sistema operativo y editores
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Variables de entorno y secretos (mantener .env.example)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+credentials.json
+token.json
+
+# Datos locales, bases de datos y caché de fueltools-consultas-web
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+fueltools-consultas-web/data/catalog.db*
+fueltools-consultas-web/data/sheets_cache/
+fueltools-consultas-web/data/escalation_media/
+fueltools-consultas-web/data/product_images/
+
+# Logs y temporales
+*.log
+tmp/
+*.tmp
