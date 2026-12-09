@@ -39,19 +39,22 @@ POR_VALIDAR_DIR = os.path.join(os.path.dirname(PENDING_MD_PATH), "00_Por_Validar
 POR_VALIDAR_REGISTRY = os.path.join(POR_VALIDAR_DIR, "_registro_pendientes.json")
 
 
-def _load_folder_pendientes() -> Tuple[list, list, list]:
-    """Lee el registro de carpetas y pendientes normativos en 00_Por_Validar."""
+def _load_folder_pendientes() -> Tuple[list, list, list, list]:
+    """Lee carpetas, tareas de productos y pendientes normativos en 00_Por_Validar."""
     items = []
     normativos = []
+    tareas_prod = []
     if os.path.isfile(POR_VALIDAR_REGISTRY):
         try:
             with open(POR_VALIDAR_REGISTRY, "r", encoding="utf-8") as f:
                 data = json.load(f)
                 items = data.get("items") or []
                 normativos = data.get("pendientes_normativos") or []
+                tareas_prod = data.get("tareas_productos") or []
         except Exception:
             items = []
             normativos = []
+            tareas_prod = []
 
     known_folders = {it.get("carpeta") for it in items if it.get("estatus") != "resuelto"}
     if os.path.isdir(POR_VALIDAR_DIR):
@@ -74,7 +77,8 @@ def _load_folder_pendientes() -> Tuple[list, list, list]:
     pendientes = [it for it in items if it.get("estatus", "pendiente") != "resuelto"]
     resueltos = [it for it in items if it.get("estatus") == "resuelto"]
     norm_pend = [n for n in normativos if n.get("estatus", "pendiente") != "resuelto"]
-    return pendientes, resueltos, norm_pend
+    prod_pend = [t for t in tareas_prod if t.get("estatus", "pendiente") != "resuelto"]
+    return pendientes, resueltos, norm_pend, prod_pend
 
 
 def sync_pending_markdown() -> None:
@@ -97,7 +101,7 @@ def sync_pending_markdown() -> None:
     finally:
         conn.close()
 
-    folder_pend, folder_res, norm_pend = _load_folder_pendientes()
+    folder_pend, folder_res, norm_pend, prod_pend = _load_folder_pendientes()
     todos = [r for r in rows if r["status"] == "research_todo"]
     drafts = [r for r in rows if r["status"] == "draft_ready"]
     opens = [r for r in rows if r["status"] == "open"]
@@ -119,6 +123,13 @@ def sync_pending_markdown() -> None:
             )
     else:
         lines.append("- _Sin carpetas pendientes en `00_Por_Validar/`._")
+
+    if prod_pend:
+        lines.extend(["", "## 🔧 Tareas Pendientes sobre Productos (`PT-`)", ""])
+        for t in prod_pend:
+            prod = f"[`{t['producto']}`] " if t.get("producto") else ""
+            det = f" — {t['detalle']}" if t.get("detalle") else ""
+            lines.append(f"- [ ] **{t.get('id', '')} · {prod}{t.get('titulo', '')}**{det}")
 
     if norm_pend:
         lines.extend(["", "## 📐 Pendientes Normativos y de Codificación (`FT-NOR-TEC-001`)", ""])
@@ -835,8 +846,8 @@ class TelegramBotWorker:
                 ).fetchall()
             finally:
                 conn.close()
-            folder_pend, _, norm_pend = _load_folder_pendientes()
-            if not rows and not folder_pend and not norm_pend:
+            folder_pend, _, norm_pend, prod_pend = _load_folder_pendientes()
+            if not rows and not folder_pend and not norm_pend and not prod_pend:
                 send_telegram_message("✅ No tienes tareas ni consultas técnicas pendientes en este momento.", chat_id=chat_id)
                 return
             todos = [r for r in rows if r["status"] == "research_todo"]
@@ -849,6 +860,12 @@ class TelegramBotWorker:
                 for it in folder_pend[:15]:
                     nota = f" — <i>{_html_escape(it['resumen_inicial'][:70])}</i>" if it.get("resumen_inicial") else ""
                     lines.append(f"• <b>{_html_escape(it.get('nombre_inyector') or it.get('carpeta'))}</b>{nota}")
+                lines.append("")
+            if prod_pend:
+                lines.append("🔧 <b>TAREAS SOBRE PRODUCTOS (PT-):</b>")
+                for t in prod_pend[:15]:
+                    prod = f"[{_html_escape(t['producto'])}] " if t.get("producto") else ""
+                    lines.append(f"• <b>{_html_escape(t.get('id', ''))}</b>: {prod}{_html_escape(t.get('titulo', ''))}")
                 lines.append("")
             if norm_pend:
                 lines.append("📐 <b>PENDIENTES NORMATIVOS (FT-NOR-TEC-001):</b>")

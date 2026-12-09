@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fueltools · Ficha Técnica</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .pin-dot {
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      touch-action: none;
+    }
+    .pin-dot:hover,
+    .pin-dot.active {
+      transform: translate(-50%, -50%) scale(1.24);
+      box-shadow: 0 0 0 4px rgba(223, 10, 21, 0.28), 0 4px 10px rgba(0,0,0,0.25);
+      z-index: 30;
+    }
+    .pin-dot.dragging {
+      transform: translate(-50%, -50%) scale(1.3);
+      cursor: grabbing !important;
+      z-index: 40;
+    }
+    .part-row {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .part-row.active {
+      background-color: #fef2f2;
+      border-color: #df0a15;
+    }
+    @media print {
+      body { background: #ffffff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      #catalog-card {
+        box-shadow: none !important;
+        border: 1px solid #d4d4d8 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6">
+  <div class="max-w-6xl mx-auto space-y-4">
+
+    <!-- Top Studio Control Bar -->
+    <header class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#DF0A15] text-white">FUELTOOLS STUDIO</span>
+            <h1 class="text-base md:text-lg font-bold text-[var(--foreground)]">Ficha Técnica · <span id="hdr-code" class="uppercase"></span></h1>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            Modelo Oficial Fueltools · FT-NOR-TEC-001
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+            <button id="btn-mode-view" class="px-3 py-1.5 rounded-md text-xs font-semibold transition">Vista Ficha</button>
+            <button id="btn-mode-edit" class="px-3 py-1.5 rounded-md text-xs font-semibold transition">Modo Editor</button>
+          </div>
+
+          <button id="btn-export-png" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#DF0A15] hover:bg-red-700 text-white transition shadow-sm">
+            Exportar PNG
+          </button>
+          <button id="btn-print" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] text-[var(--foreground)] transition">
+            Imprimir / PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Controls Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)] text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="variants-container" class="hidden flex items-center gap-1.5"></div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium">Foto Central:</span>
+            <button id="btn-photo-clean" class="px-2.5 py-1 rounded-md font-semibold border transition">Estudio Fueltools</button>
+            <label class="px-2.5 py-1 rounded-md font-semibold border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)] cursor-pointer transition">
+              Subir foto propia
+              <input id="input-custom-photo" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div id="edit-hint" class="hidden text-xs font-medium text-amber-600 dark:text-amber-400">
+          Modo Editor: arrastra los pines en el plano 2D o edita título, código (siempre MAYÚSCULA) y despiece.
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN FUELTOOLS DATASHEET CARD -->
+    <section id="catalog-card" class="bg-white text-neutral-900 rounded-xl border border-neutral-300 shadow-md overflow-hidden">
+
+      <!-- Universal Fueltools Masthead -->
+      <div class="px-6 py-4 border-b-2 border-neutral-900 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <img id="brand-logo-img" alt="Fueltools" class="w-16 h-16 md:w-[74px] md:h-[74px] object-contain shrink-0 select-none" />
+          <div class="hidden sm:block w-px h-14 bg-neutral-300 shrink-0"></div>
+          <div class="space-y-1">
+            <div class="text-xs font-semibold uppercase tracking-widest text-neutral-500">
+              FICHA TÉCNICA · FT-NOR-TEC-001
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <h2 id="sheet-category" class="text-2xl md:text-3xl font-light tracking-wide text-neutral-900 uppercase leading-none"></h2>
+              <span id="sheet-subcategory" class="text-xs font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-neutral-100 border border-neutral-300 text-neutral-700"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-right ml-auto">
+          <div class="text-xs font-bold uppercase tracking-widest text-neutral-500">N.º DE PARTE / MORFOLOGÍA</div>
+          <div class="flex items-center justify-end gap-2 mt-0.5">
+            <span class="inline-block w-1.5 h-8 bg-[#DF0A15] rounded-sm"></span>
+            <span id="top-code" class="text-3xl md:text-4xl font-black tracking-tight text-neutral-900 uppercase leading-none"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Metadata Editor Bar -->
+      <div id="meta-editor-bar" class="hidden no-print px-6 py-3 bg-neutral-50 border-b border-neutral-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2 text-xs">
+        <label class="flex flex-col gap-1">
+          <span class="font-semibold text-neutral-600">Código Oficial (MAYÚS)</span>
+          <input id="inp-code" type="text" class="uppercase font-bold px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-900" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-semibold text-neutral-600">Categoría</span>
+          <input id="inp-category" type="text" class="uppercase px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-900" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-semibold text-neutral-600">Subcategoría</span>
+          <input id="inp-subcategory" type="text" class="uppercase px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-900" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-semibold text-neutral-600">Fabricante Base</span>
+          <input id="inp-brand" type="text" class="px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-900" />
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-semibold text-neutral-600">Kits Oficiales</span>
+          <input id="inp-kits" type="text" class="uppercase font-semibold px-2 py-1 rounded border border-neutral-300 bg-white text-neutral-900" />
+        </label>
+      </div>
+
+      <!-- 3-Column Body -->
+      <div class="p-5 md:p-6">
+        <div class="border border-dashed border-neutral-300 rounded-lg p-4 md:p-5 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+
+          <!-- COLUMN 1: Numbered Exploded Parts List -->
+          <div class="md:col-span-4 relative">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-neutral-500">Despiece oficial Fueltools</span>
+              <button id="btn-add-part" class="hidden no-print text-xs font-semibold px-2 py-1 rounded bg-neutral-900 text-white hover:bg-neutral-700">+ Pin</button>
+            </div>
+            <div class="relative pl-1">
+              <div class="absolute left-[15px] top-6 bottom-6 w-[1.5px] bg-neutral-300 pointer-events-none"></div>
+              <div id="parts-list" class="space-y-3 relative z-10"></div>
+            </div>
+          </div>
+
+          <!-- COLUMN 2: Clean Studio Product Photograph (Zero overlay badges) -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center">
+            <div id="photo-stage" class="relative w-full max-w-[340px] aspect-square bg-white rounded-lg border border-neutral-200 flex items-center justify-center p-3 overflow-hidden">
+              <img id="main-injector-img" alt="Producto Fueltools" class="w-full h-full object-contain select-none" />
+            </div>
+            <p class="text-xs font-medium text-neutral-500 mt-2 text-center">
+              Estándar Visual Fueltools
+            </p>
+          </div>
+
+          <!-- COLUMN 3: 2D CAD Topological Blueprint + Identification Block -->
+          <div class="md:col-span-4 flex flex-col items-center justify-between gap-4">
+            <div class="w-full flex flex-col items-center">
+              <div id="cad-stage" class="relative w-full max-w-[270px] bg-white select-none">
+                <img id="cad-img" alt="Plano técnico 2D" class="w-full h-full object-contain pointer-events-none select-none" draggable="false" />
+                <div id="pins-layer" class="absolute inset-0"></div>
+              </div>
+              <div id="cad-editor-bar" class="hidden no-print mt-2 flex items-center gap-2 text-xs">
+                <span id="pin-coords-readout" class="font-mono text-neutral-600 bg-neutral-100 px-2 py-0.5 rounded border border-neutral-200">Arrastra un pin</span>
+                <button id="btn-reset-pins" class="px-2 py-0.5 rounded border border-neutral-300 hover:bg-neutral-100 text-neutral-700 font-medium">Restablecer</button>
+              </div>
+            </div>
+
+            <div class="w-full max-w-[290px] pt-2">
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="id-code" class="text-3xl font-black tracking-tight text-neutral-900 uppercase"></span>
+                <span id="id-badge" class="text-xs font-bold px-2 py-0.5 rounded bg-neutral-900 text-white uppercase"></span>
+              </div>
+              <div class="h-[2px] bg-neutral-900 my-2"></div>
+              <div class="space-y-1 text-xs text-neutral-800">
+                <div class="flex justify-between gap-2">
+                  <span class="text-neutral-500">Fabricante base:</span>
+                  <span id="id-brand" class="font-bold text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-neutral-500">Tipo / Tobera:</span>
+                  <span id="id-type" class="font-semibold text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-neutral-500">Kits Oficiales:</span>
+                  <span id="id-kits" class="font-bold text-[#DF0A15] text-right uppercase"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-neutral-500">Cotas clave:</span>
+                  <span id="id-dims" class="font-mono font-semibold text-right"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Bottom Bar Accent -->
+      <div class="px-6 py-2 bg-neutral-900 text-neutral-300 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-semibold tracking-wide text-white">FUELTOOLS C.A. · BANCO DE DATOS TÉCNICO</span>
+        <span class="font-mono">FT-NOR-TEC-001 · <span id="footer-code" class="uppercase font-bold text-white"></span></span>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE INSPECTOR & TECHNICAL LAB NOTES -->
+    <section class="no-print grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div class="md:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Inspector del Componente Seleccionado</h3>
+          <span id="insp-pin-badge" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#DF0A15] text-white text-xs font-bold">1</span>
+        </div>
+        <div id="inspector-body" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="md:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 shadow-sm flex flex-col justify-between gap-3">
+        <div>
+          <h3 class="text-sm font-bold text-[var(--foreground)] mb-2">Notas Técnicas Validadas (FT-OBS-TEC)</h3>
+          <ul id="lab-notes-list" class="space-y-1.5 text-xs text-[var(--muted-foreground)] list-disc pl-4"></ul>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-[var(--muted-foreground)]">Descripción Oficial PSK:</span>
+            <button id="btn-copy-psk" class="text-xs font-semibold px-2.5 py-1 rounded-md border border-[var(--border)] hover:bg-[var(--accent)] transition">
+              Copiar PSK
+            </button>
+          </div>
+          <code id="psk-text" class="block w-full text-xs font-mono p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] select-all uppercase"></code>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const CONFIG = /*__CONFIG_JSON__*/{};
+    const ASSETS = /*__ASSETS_JSON__*/{};
+
+    const state = {
+      mode: "view",
+      selectedId: (CONFIG.parts && CONFIG.parts[0] && CONFIG.parts[0].id) || 1,
+      activeVariant: CONFIG.defaultVariant || null,
+      photoSource: "clean",
+      customPhotoDataUrl: null,
+      meta: JSON.parse(JSON.stringify(CONFIG.meta || {})),
+      parts: JSON.parse(JSON.stringify(CONFIG.parts || []))
+    };
+
+    const els = {
+      brandLogo: document.getElementById("brand-logo-img"),
+      partsList: document.getElementById("parts-list"),
+      pinsLayer: document.getElementById("pins-layer"),
+      cadStage: document.getElementById("cad-stage"),
+      cadImg: document.getElementById("cad-img"),
+      mainImg: document.getElementById("main-injector-img"),
+      inspectorBody: document.getElementById("inspector-body"),
+      inspPinBadge: document.getElementById("insp-pin-badge"),
+      variantsContainer: document.getElementById("variants-container"),
+      labNotesList: document.getElementById("lab-notes-list"),
+      btnModeView: document.getElementById("btn-mode-view"),
+      btnModeEdit: document.getElementById("btn-mode-edit"),
+      btnPhotoClean: document.getElementById("btn-photo-clean"),
+      btnAddPart: document.getElementById("btn-add-part"),
+      cadEditorBar: document.getElementById("cad-editor-bar"),
+      metaEditorBar: document.getElementById("meta-editor-bar"),
+      editHint: document.getElementById("edit-hint"),
+      pinCoords: document.getElementById("pin-coords-readout"),
+      btnResetPins: document.getElementById("btn-reset-pins"),
+      inputCustomPhoto: document.getElementById("input-custom-photo"),
+      btnExportPng: document.getElementById("btn-export-png"),
+      btnPrint: document.getElementById("btn-print"),
+      btnCopyPsk: document.getElementById("btn-copy-psk"),
+      hdrCode: document.getElementById("hdr-code"),
+      topCode: document.getElementById("top-code"),
+      idCode: document.getElementById("id-code"),
+      idBadge: document.getElementById("id-badge"),
+      footerCode: document.getElementById("footer-code"),
+      sheetCategory: document.getElementById("sheet-category"),
+      sheetSubcategory: document.getElementById("sheet-subcategory"),
+      idBrand: document.getElementById("id-brand"),
+      idType: document.getElementById("id-type"),
+      idKits: document.getElementById("id-kits"),
+      idDims: document.getElementById("id-dims"),
+      pskText: document.getElementById("psk-text"),
+      inpCode: document.getElementById("inp-code"),
+      inpCategory: document.getElementById("inp-category"),
+      inpSubcategory: document.getElementById("inp-subcategory"),
+      inpBrand: document.getElementById("inp-brand"),
+      inpKits: document.getElementById("inp-kits")
+    };
+
+    const cadAspect = CONFIG.cadAspect || "881 / 1179";
+    els.cadStage.style.aspectRatio = cadAspect;
+
+    function getPartImageSrc(part) {
+      if (part.imgKey && ASSETS[part.imgKey]) return ASSETS[part.imgKey];
+      const firstKey = Object.keys(ASSETS).find(k => k !== "logoFt" && k !== "cadClean" && k !== "injClean");
+      return firstKey ? ASSETS[firstKey] : ASSETS.injClean;
+    }
+
+    function getMainPhotoSrc() {
+      if (state.photoSource === "custom" && state.customPhotoDataUrl) return state.customPhotoDataUrl;
+      return ASSETS.injClean;
+    }
+
+    function renderMeta() {
+      const codeUp = (state.meta.code || "").toUpperCase();
+      state.meta.code = codeUp;
+      document.title = `Fueltools · Ficha Técnica ${codeUp}`;
+      els.hdrCode.textContent = codeUp;
+      els.topCode.textContent = codeUp;
+      els.idCode.textContent = codeUp;
+      els.idBadge.textContent = (state.meta.badge || "MPI").toUpperCase();
+      els.footerCode.textContent = codeUp;
+      els.sheetCategory.textContent = (state.meta.category || "").toUpperCase();
+      els.sheetSubcategory.textContent = (state.meta.subcategory || "").toUpperCase();
+      els.idBrand.textContent = state.meta.brand || "";
+      els.idType.textContent = state.meta.type || "";
+      els.idKits.textContent = (state.meta.kits || "").toUpperCase();
+      els.idDims.textContent = state.meta.dims || "";
+      els.pskText.textContent = (CONFIG.psk || `@${codeUp}`).replace(/@[A-Z0-9-]+/g, `@${codeUp}`);
+    }
+
+    function renderVariants() {
+      const variants = CONFIG.variants || [];
+      if (!variants.length) {
+        els.variantsContainer.classList.add("hidden");
+        return;
+      }
+      els.variantsContainer.classList.remove("hidden");
+      els.variantsContainer.innerHTML = `<span class="text-[var(--muted-foreground)] font-medium">${CONFIG.variantLabel || "Variante:"}</span>`;
+      variants.forEach(v => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = v.label;
+        const active = state.activeVariant === v.key;
+        const activeCls = v.accent === "green"
+          ? "bg-emerald-700 text-white border-emerald-700"
+          : "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900";
+        const idleCls = "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]";
+        btn.className = "px-2.5 py-1 rounded-md font-semibold border transition " + (active ? activeCls : idleCls);
+        btn.addEventListener("click", () => {
+          state.activeVariant = v.key;
+          const target = state.parts.find(p => p.id === v.partId);
+          if (target) Object.assign(target, v.patch);
+          renderAll();
+        });
+        els.variantsContainer.appendChild(btn);
+      });
+    }
+
+    function renderControls() {
+      const activeBtn = "bg-neutral-900 text-white border-neutral-900 dark:bg-white dark:text-neutral-900";
+      const idleBtn = "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--accent)]";
+
+      els.btnModeView.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition " + (state.mode === "view" ? "bg-[#DF0A15] text-white" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      els.btnModeEdit.className = "px-3 py-1.5 rounded-md text-xs font-semibold transition " + (state.mode === "edit" ? "bg-[#DF0A15] text-white" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]");
+      els.btnPhotoClean.className = "px-2.5 py-1 rounded-md font-semibold border transition " + (state.photoSource === "clean" ? activeBtn : idleBtn);
+
+      const isEdit = state.mode === "edit";
+      els.btnAddPart.classList.toggle("hidden", !isEdit);
+      els.cadEditorBar.classList.toggle("hidden", !isEdit);
+      els.metaEditorBar.classList.toggle("hidden", !isEdit);
+      els.editHint.classList.toggle("hidden", !isEdit);
+      els.mainImg.src = getMainPhotoSrc();
+    }
+
+    function renderPartsList() {
+      els.partsList.innerHTML = "";
+      state.parts.forEach((part, idx) => {
+        part.code = (part.code || "").toUpperCase();
+        const isActive = part.id === state.selectedId;
+        const row = document.createElement("div");
+        row.className = `part-row flex items-center gap-3 p-2 rounded-lg border cursor-pointer ${isActive ? "active" : "border-transparent hover:border-neutral-200 hover:bg-neutral-50"}`;
+        row.addEventListener("click", () => { state.selectedId = part.id; renderAll(); });
+        row.addEventListener("mouseenter", () => highlightPin(part.id, true));
+        row.addEventListener("mouseleave", () => highlightPin(part.id, false));
+
+        const numBadge = `<span class="shrink-0 w-6 h-6 rounded-full bg-[#DF0A15] text-white text-xs font-bold flex items-center justify-center shadow-sm">${idx + 1}</span>`;
+        const thumb = `<div class="shrink-0 w-16 h-16 rounded-md bg-white border border-neutral-200 p-1 flex items-center justify-center overflow-hidden">
+          <img src="${getPartImageSrc(part)}" alt="${part.code}" class="w-full h-full object-contain" />
+        </div>`;
+
+        let textHtml = "";
+        if (state.mode === "edit") {
+          textHtml = `
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5">
+                <input data-field="code" data-id="${part.id}" value="${part.code}" class="uppercase w-24 font-bold text-xs px-1.5 py-0.5 rounded border border-neutral-300 bg-white text-neutral-900" />
+                <input data-field="kitScope" data-id="${part.id}" value="${part.kitScope || ""}" class="w-24 text-xs px-1.5 py-0.5 rounded border border-neutral-300 bg-white text-neutral-600" />
+              </div>
+              <input data-field="name" data-id="${part.id}" value="${part.name || ""}" class="w-full text-xs px-1.5 py-0.5 rounded border border-neutral-300 bg-white text-neutral-800" />
+              <input data-field="dims" data-id="${part.id}" value="${part.dims || ""}" class="w-full font-mono text-xs px-1.5 py-0.5 rounded border border-neutral-300 bg-white text-neutral-600" />
+            </div>`;
+        } else {
+          const isGreen = part.accent === "green" || part.code === "S032";
+          textHtml = `
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-sm font-black tracking-tight uppercase ${isGreen ? "text-emerald-700" : "text-neutral-900"}">${part.code}</span>
+                ${part.kitScope ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600">${part.kitScope}</span>` : ""}
+              </div>
+              <div class="text-xs font-medium text-neutral-700 leading-snug mt-0.5">${part.name || ""}</div>
+              <div class="text-xs font-mono text-neutral-500 mt-0.5">${part.dims || ""}</div>
+            </div>`;
+        }
+
+        row.innerHTML = numBadge + thumb + textHtml;
+        if (state.mode === "edit") {
+          row.querySelectorAll("input").forEach(inp => {
+            inp.addEventListener("click", e => e.stopPropagation());
+            inp.addEventListener("input", e => {
+              const p = state.parts.find(x => x.id === Number(e.target.dataset.id));
+              if (p) {
+                const f = e.target.dataset.field;
+                p[f] = f === "code" ? e.target.value.toUpperCase() : e.target.value;
+                renderInspector();
+              }
+            });
+          });
+        }
+        els.partsList.appendChild(row);
+      });
+    }
+
+    function renderPins() {
+      els.pinsLayer.innerHTML = "";
+      state.parts.forEach((part, idx) => {
+        const isActive = part.id === state.selectedId;
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.dataset.id = part.id;
+        pin.textContent = idx + 1;
+        pin.title = `${idx + 1}. ${part.code} — ${part.name || ""}`;
+        pin.className = `pin-dot absolute w-6 h-6 rounded-full bg-[#DF0A15] text-white text-xs font-bold flex items-center justify-center border-2 border-white shadow ${isActive ? "active" : ""} ${state.mode === "edit" ? "cursor-grab" : "cursor-pointer"}`;
+        pin.style.left = `${part.x}%`;
+        pin.style.top = `${part.y}%`;
+        pin.style.transform = isActive ? "translate(-50%, -50%) scale(1.24)" : "translate(-50%, -50%)";
+        pin.addEventListener("click", (e) => { e.stopPropagation(); state.selectedId = part.id; renderAll(); });
+        if (state.mode === "edit") pin.addEventListener("pointerdown", (e) => startDragPin(e, part, pin));
+        els.pinsLayer.appendChild(pin);
+      });
+    }
+
+    function highlightPin(id, on) {
+      const pin = els.pinsLayer.querySelector(`[data-id="${id}"]`);
+      if (!pin) return;
+      if (on || id === state.selectedId) {
+        pin.classList.add("active");
+        pin.style.transform = "translate(-50%, -50%) scale(1.24)";
+      } else {
+        pin.classList.remove("active");
+        pin.style.transform = "translate(-50%, -50%)";
+      }
+    }
+
+    function startDragPin(e, part, pinEl) {
+      e.preventDefault();
+      state.selectedId = part.id;
+      pinEl.setPointerCapture(e.pointerId);
+      pinEl.classList.add("dragging");
+      const rect = els.cadStage.getBoundingClientRect();
+      function onMove(ev) {
+        const nx = Math.max(2, Math.min(98, ((ev.clientX - rect.left) / rect.width) * 100));
+        const ny = Math.max(2, Math.min(98, ((ev.clientY - rect.top) / rect.height) * 100));
+        part.x = Number(nx.toFixed(1));
+        part.y = Number(ny.toFixed(1));
+        pinEl.style.left = `${part.x}%`;
+        pinEl.style.top = `${part.y}%`;
+        els.pinCoords.textContent = `Pin ${state.parts.indexOf(part) + 1} (${part.code}): X=${part.x}% · Y=${part.y}%`;
+      }
+      function onUp(ev) {
+        pinEl.classList.remove("dragging");
+        pinEl.releasePointerCapture(ev.pointerId);
+        pinEl.removeEventListener("pointermove", onMove);
+        pinEl.removeEventListener("pointerup", onUp);
+        renderAll();
+      }
+      pinEl.addEventListener("pointermove", onMove);
+      pinEl.addEventListener("pointerup", onUp);
+    }
+
+    function renderInspector() {
+      const idx = state.parts.findIndex(p => p.id === state.selectedId);
+      const part = state.parts[idx] || state.parts[0];
+      if (!part) return;
+      els.inspPinBadge.textContent = idx + 1;
+      els.pinCoords.textContent = `Pin ${idx + 1} (${part.code}): X=${part.x}% · Y=${part.y}%`;
+      els.inspectorBody.innerHTML = `
+        <div class="flex items-start gap-3">
+          <div class="shrink-0 w-16 h-16 rounded-lg bg-white border border-[var(--border)] p-1 flex items-center justify-center">
+            <img src="${getPartImageSrc(part)}" alt="${part.code}" class="w-full h-full object-contain" />
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-bold text-[var(--foreground)] uppercase">${part.code}</span>
+              ${part.kitScope ? `<span class="text-xs font-semibold px-2 py-0.5 rounded bg-red-600/10 text-red-600 dark:text-red-400">Kit: ${part.kitScope}</span>` : ""}
+            </div>
+            <p class="font-semibold text-[var(--foreground)]">${part.name || ""}</p>
+            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Medidas:</strong> <span class="font-mono">${part.dims || "—"}</span> · <strong class="text-[var(--foreground)]">Material:</strong> ${part.material || "—"}</p>
+            <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Ubicación topológica:</strong> ${part.zone || "—"}</p>
+            <p class="text-[var(--muted-foreground)] pt-1">${part.notes || ""}</p>
+          </div>
+        </div>`;
+    }
+
+    function renderLabNotes() {
+      els.labNotesList.innerHTML = "";
+      (CONFIG.labNotes || []).forEach(note => {
+        const li = document.createElement("li");
+        li.innerHTML = note;
+        els.labNotesList.appendChild(li);
+      });
+    }
+
+    function syncInputs() {
+      els.inpCode.value = state.meta.code || "";
+      els.inpCategory.value = state.meta.category || "";
+      els.inpSubcategory.value = state.meta.subcategory || "";
+      els.inpBrand.value = state.meta.brand || "";
+      els.inpKits.value = state.meta.kits || "";
+    }
+
+    function renderAll() {
+      renderMeta();
+      renderVariants();
+      renderControls();
+      renderPartsList();
+      renderPins();
+      renderInspector();
+    }
+
+    els.btnModeView.addEventListener("click", () => { state.mode = "view"; renderAll(); });
+    els.btnModeEdit.addEventListener("click", () => { state.mode = "edit"; renderAll(); });
+    els.inpCode.addEventListener("input", (e) => { state.meta.code = e.target.value.toUpperCase(); renderMeta(); });
+    els.inpCategory.addEventListener("input", (e) => { state.meta.category = e.target.value.toUpperCase(); renderMeta(); });
+    els.inpSubcategory.addEventListener("input", (e) => { state.meta.subcategory = e.target.value.toUpperCase(); renderMeta(); });
+    els.inpBrand.addEventListener("input", (e) => { state.meta.brand = e.target.value; renderMeta(); });
+    els.inpKits.addEventListener("input", (e) => { state.meta.kits = e.target.value.toUpperCase(); renderMeta(); });
+    els.btnPhotoClean.addEventListener("click", () => { state.photoSource = "clean"; renderControls(); });
+
+    els.inputCustomPhoto.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { state.customPhotoDataUrl = reader.result; state.photoSource = "custom"; renderControls(); };
+      reader.readAsDataURL(file);
+    });
+
+    els.btnAddPart.addEventListener("click", () => {
+      const nextId = Math.max(0, ...state.parts.map(p => p.id)) + 1;
+      state.parts.push({
+        id: nextId, code: "PEND", name: "Nuevo componente", dims: "ID × OD × H mm",
+        material: "Por definir", zone: "Arrastrar pin sobre el plano 2D",
+        kitScope: "Full", notes: "Pendiente asignación de código oficial Fueltools.",
+        x: 52.0, y: 82.0
+      });
+      state.selectedId = nextId;
+      renderAll();
+    });
+
+    els.btnResetPins.addEventListener("click", () => {
+      state.meta = JSON.parse(JSON.stringify(CONFIG.meta || {}));
+      state.parts = JSON.parse(JSON.stringify(CONFIG.parts || []));
+      state.activeVariant = CONFIG.defaultVariant || null;
+      state.selectedId = (state.parts[0] && state.parts[0].id) || 1;
+      syncInputs();
+      renderAll();
+    });
+
+    els.btnPrint.addEventListener("click", () => window.print());
+    els.btnCopyPsk.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(els.pskText.textContent.trim());
+        els.btnCopyPsk.textContent = "¡Copiado!";
+        setTimeout(() => (els.btnCopyPsk.textContent = "Copiar PSK"), 1600);
+      } catch (_) {}
+    });
+
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+    }
+
+    els.btnExportPng.addEventListener("click", async () => {
+      const origLabel = els.btnExportPng.textContent;
+      els.btnExportPng.textContent = "Generando PNG...";
+      try {
+        const W = 2000, H = 1080;
+        const cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        const ctx = cv.getContext("2d");
+        const codeUp = (state.meta.code || "FUELTOOLS").toUpperCase();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, W, H);
+
+        // Top-Left: Official Fueltools Logo + Divider + Category
+        const logoImg = await loadImg(ASSETS.logoFt);
+        ctx.drawImage(logoImg, 70, 26, 118, 118);
+        ctx.fillStyle = "#D4D4D8";
+        ctx.fillRect(214, 36, 2, 98);
+
+        ctx.fillStyle = "#737373";
+        ctx.font = "600 18px -apple-system, BlinkMacSystemFont, Arial, sans-serif";
+        ctx.fillText("FICHA TÉCNICA · FT-NOR-TEC-001", 242, 66);
+
+        ctx.fillStyle = "#171717";
+        ctx.font = "300 48px -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
+        ctx.fillText((state.meta.category || "").toUpperCase(), 242, 126);
+
+        // Top-Right: Prominent Code
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#737373";
+        ctx.font = "700 17px -apple-system, BlinkMacSystemFont, Arial, sans-serif";
+        ctx.fillText("N.º DE PARTE / MORFOLOGÍA", W - 70, 64);
+
+        ctx.fillStyle = "#171717";
+        ctx.font = "900 62px -apple-system, BlinkMacSystemFont, Arial, sans-serif";
+        ctx.fillText(codeUp, W - 70, 128);
+        const codeW = ctx.measureText(codeUp).width;
+        ctx.fillStyle = "#DF0A15";
+        ctx.fillRect(W - 70 - codeW - 22, 82, 8, 48);
+        ctx.textAlign = "left";
+
+        ctx.fillStyle = "#171717";
+        ctx.fillRect(70, 160, W - 140, 4);
+
+        ctx.save();
+        ctx.strokeStyle = "#D4D4D8";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 6]);
+        ctx.strokeRect(70, 192, W - 140, 792);
+        ctx.restore();
+
+        // Column 1: Parts
+        const count = state.parts.length;
+        const startY = 266;
+        const spacing = Math.min(210, Math.floor(620 / Math.max(1, count)));
+        if (count > 1) {
+          ctx.strokeStyle = "#D4D4D8";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(132, startY + 60);
+          ctx.lineTo(132, startY + (count - 1) * spacing + 60);
+          ctx.stroke();
+        }
+        for (let i = 0; i < count; i++) {
+          const p = state.parts[i];
+          const cy = startY + i * spacing + 60;
+          ctx.fillStyle = "#DF0A15";
+          ctx.beginPath(); ctx.arc(132, cy, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = "700 22px -apple-system, Arial, sans-serif";
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillText(String(i + 1), 132, cy + 1);
+          ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+
+          const pImg = await loadImg(getPartImageSrc(p));
+          ctx.strokeStyle = "#E5E7EB";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(174, cy - 64, 128, 128);
+          ctx.drawImage(pImg, 182, cy - 56, 112, 112);
+
+          ctx.fillStyle = (p.accent === "green" || p.code === "S032") ? "#047857" : "#171717";
+          ctx.font = "900 32px -apple-system, Arial, sans-serif";
+          ctx.fillText((p.code || "").toUpperCase(), 326, cy - 12);
+          ctx.fillStyle = "#404040";
+          ctx.font = "500 22px -apple-system, Arial, sans-serif";
+          ctx.fillText(p.name || "", 326, cy + 22);
+          ctx.fillStyle = "#737373";
+          ctx.font = "500 20px Menlo, monospace";
+          ctx.fillText(p.dims || "", 326, cy + 52);
+        }
+
+        // Column 2: Main Studio Photo + Estándar Visual Fueltools
+        const mainImg = await loadImg(getMainPhotoSrc());
+        const boxX = 720, boxY = 232, boxS = 620;
+        const ar = mainImg.width / mainImg.height;
+        let dw = boxS, dh = boxS;
+        if (ar > 1) dh = boxS / ar; else dw = boxS * ar;
+        ctx.drawImage(mainImg, boxX + (boxS - dw) / 2, boxY + (boxS - dh) / 2, dw, dh);
+
+        ctx.fillStyle = "#737373";
+        ctx.font = "500 21px -apple-system, Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Estándar Visual Fueltools", boxX + boxS / 2, boxY + boxS + 38);
+        ctx.textAlign = "left";
+
+        // Column 3: 2D CAD + Live Pins
+        if (ASSETS.cadClean) {
+          const cadImg = await loadImg(ASSETS.cadClean);
+          const cadH = 510;
+          const cadW = Math.round(cadH * (cadImg.width / cadImg.height));
+          const cadX = Math.round(1660 - cadW / 2), cadY = 216;
+          ctx.drawImage(cadImg, cadX, cadY, cadW, cadH);
+
+          state.parts.forEach((p, i) => {
+            const px = cadX + (p.x / 100) * cadW;
+            const py = cadY + (p.y / 100) * cadH;
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath(); ctx.arc(px, py, 19, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#DF0A15";
+            ctx.beginPath(); ctx.arc(px, py, 16, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "700 19px -apple-system, Arial, sans-serif";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            ctx.fillText(String(i + 1), px, py + 1);
+            ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+          });
+        }
+
+        // Bottom-right ID block
+        const idX = 1420, idY = 796;
+        ctx.fillStyle = "#171717";
+        ctx.font = "900 54px -apple-system, Arial, sans-serif";
+        ctx.fillText(codeUp, idX, idY);
+        ctx.fillRect(idX, idY + 14, 470, 4);
+        ctx.font = "600 22px -apple-system, Arial, sans-serif";
+        ctx.fillStyle = "#404040";
+        ctx.fillText("Fabricante: " + (state.meta.brand || ""), idX, idY + 48);
+        ctx.fillText("Tipo: " + (state.meta.type || ""), idX, idY + 80);
+        ctx.fillStyle = "#DF0A15";
+        ctx.font = "700 22px -apple-system, Arial, sans-serif";
+        ctx.fillText("Kits: " + (state.meta.kits || "").toUpperCase(), idX, idY + 112);
+
+        // Footer bar
+        ctx.fillStyle = "#171717";
+        ctx.fillRect(70, 1004, W - 140, 48);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "700 19px -apple-system, Arial, sans-serif";
+        ctx.fillText("FUELTOOLS C.A. · BANCO DE DATOS TÉCNICO", 96, 1035);
+        ctx.textAlign = "right";
+        ctx.font = "600 19px Menlo, monospace";
+        ctx.fillText(`FT-NOR-TEC-001 · ${codeUp}`, W - 96, 1035);
+        ctx.textAlign = "left";
+
+        const link = document.createElement("a");
+        link.download = `${codeUp}_Ficha_Tecnica_Fueltools.png`;
+        link.href = cv.toDataURL("image/png");
+        link.click();
+      } catch (err) {
+        alert("No se pudo exportar PNG: " + err.message);
+      } finally {
+        els.btnExportPng.textContent = origLabel;
+      }
+    });
+
+    // Init
+    els.brandLogo.src = ASSETS.logoFt;
+    if (ASSETS.cadClean) els.cadImg.src = ASSETS.cadClean;
+    syncInputs();
+    renderLabNotes();
+    renderAll();
+  </script>
+</body>
+</html>
