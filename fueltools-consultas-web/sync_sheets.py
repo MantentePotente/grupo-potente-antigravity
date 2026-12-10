@@ -141,6 +141,39 @@ def is_valid_url(value: str) -> bool:
     return v.startswith("http://") or v.startswith("https://")
 
 
+# Códigos morfológicos legados / generados por OEM en sesiones antiguas (NO oficiales por FT-NOR-TEC-001).
+# Excluidos de confirmaciones y de la tabla morphologies por instrucción expresa de José Gregorio (2026-12-09).
+LEGACY_UNOFFICIAL_MORPHOLOGIES = {
+    "INJ-B01",
+    "INJ-D01",
+    "INJ-T01",
+    "INJG0069",
+    "INJG0593",
+    "INJG0594",
+    "INJG0595",
+    "INJG0596",
+    "INJ23250",
+    "INJ23251",
+    "INJ23252",
+    "INJ23253",
+    "INJ23254",
+    "INJ23255",
+    "INJ12002",
+}
+
+
+def is_legacy_unofficial_morphology(code: str) -> bool:
+    c = normalize_code(code)
+    if not c:
+        return False
+    if c in LEGACY_UNOFFICIAL_MORPHOLOGIES:
+        return True
+    # Cualquier prefijo antiguo con guion tipo INJ-B01 / INJ-D01 / INJ-T01
+    if re.match(r"^INJ-[A-Z]\d+$", c):
+        return True
+    return False
+
+
 def detect_injection_type(code: str, text: str = "") -> str:
     c = (code or "").upper()
     t = (text or "").upper()
@@ -191,7 +224,7 @@ def sync_all_sheets(prefer_cache: bool = False) -> dict:
         morf_count = 0
         for r in morf_rows:
             code = normalize_code(r.get("ID Morfologia", ""))
-            if not code:
+            if not code or is_legacy_unofficial_morphology(code):
                 continue
             fab = r.get("Fabricante Base", "")
             fam = r.get("Tipo / Familia Inyector", "")
@@ -199,6 +232,9 @@ def sync_all_sheets(prefer_cache: bool = False) -> dict:
             comp = r.get("Componentes Kit Fueltools", "")
             cotas = r.get("Cotas y Asientos (mm)", "")
             notas = r.get("Notas Tecnicas", "")
+            asnu = r.get("Equivalencias ASNU", "")
+            if asnu and asnu not in notas:
+                notas = f"{notas} | ASNU: {asnu}".strip(" |")
             inj_type = detect_injection_type(code, f"{fam} {notas}")
 
             # Extract families from despiece text
@@ -208,7 +244,7 @@ def sync_all_sheets(prefer_cache: bool = False) -> dict:
             pp = ", ".join(c for c in codes if c.startswith("PP"))
             mp_clp = ", ".join(c for c in codes if c.startswith("MP") or c.startswith("CLP"))
 
-            blob = build_search_blob(code, fab, fam, kits, comp, cotas, notas)
+            blob = build_search_blob(code, fab, fam, kits, comp, cotas, notas, asnu)
             conn.execute(
                 """
                 INSERT INTO morphologies (
@@ -251,6 +287,9 @@ def sync_all_sheets(prefer_cache: bool = False) -> dict:
             cil = r.get("Cilindros", "")
             oem = r.get("Nro_Parte_OEM_Bosch_Denso", "")
             morf = normalize_code(r.get("Codigo_Morfologico", ""))
+            if is_legacy_unofficial_morphology(morf):
+                # Excluir filas con códigos morfológicos antiguos/inventados desde OEM
+                continue
             kit = r.get("Kit_Consolidado_Venta", "")
             alcance = r.get("Alcance_Kit", "")
             mf = r.get("Microfiltro_MF", "")
@@ -327,6 +366,9 @@ def sync_all_sheets(prefer_cache: bool = False) -> dict:
             valv = r.get("Valvulas / Tecnologia", "")
             notas = r.get("Variantes / Notas", "")
             morf = normalize_code(r.get("ID Morfologia Inyector", ""))
+            if is_legacy_unofficial_morphology(morf):
+                # Excluir filas plantilla/legadas (INJ-B01, INJ-T01, etc.) de confirmaciones oficiales
+                continue
             oem = r.get("Codigo OEM / Fabricante", "")
             kit = r.get("Kit Fueltools Aplicable", "")
             confirmado = "POR_VALIDAR" if "pendiente" in normalize_text(f"{kit} {notas}") else "SI"

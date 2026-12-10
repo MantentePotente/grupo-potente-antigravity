@@ -22,6 +22,7 @@ Trabaja en conjunto con la skill `base-datos-componentes` (norma `FT-NOR-TEC-001
 1. **Identidad y Logotipo:**
    - Usar siempre el **logotipo oficial `FT FUELTOOLS`** guardado en [`resources/logo_fueltools.png`](./resources/logo_fueltools.png) (nunca recrear el texto dividido como `FUEL / TOOLS` ni `Fuel-Tools`).
    - La marca se escribe siempre como una sola palabra completa: **Fueltools** / **FUELTOOLS**.
+   - **Eslogan oficial de marca (en inglés):** **`The Real Boost !`** *(obligatorio en empaques/cajas de kits y piezas promocionales de marca)*.
    - Rojo corporativo oficial para acentos, pines y destacados: **`#DF0A15`**.
 2. **Encabezado Universal (aplica a todos los productos):**
    - **Izquierda:** Logotipo oficial `FT FUELTOOLS` + separador vertical sutil + `FICHA TÉCNICA · FT-NOR-TEC-001` + Categoría y Subcategoría en MAYÚSCULAS (ej. `INYECTOR DE COMBUSTIBLE` / `MPI · MULTIPUNTO`).
@@ -46,10 +47,12 @@ Trabaja en conjunto con la skill `base-datos-componentes` (norma `FT-NOR-TEC-001
 ## 2. Dos Variantes del Modelo
 
 - **Variante A — Morfologías de Inyectores (`INJXXXXX` / `INJGXXXX`) y Kits (`KIT`):**
-  Layout en **3 columnas** dentro de recuadro técnico punteado:
-  1. **Izquierda:** Despiece oficial Fueltools numerado de arriba hacia abajo (`1` → `N`) en orden de montaje, unido por línea vertical guía, con miniatura limpia de cada componente, código en MAYÚSCULAS, alcance (`Full` / `Half`), descripción en español y cotas en mm.
+  **Formato horizontal obligatorio (`2000 × 1080 px · 300 DPI` — aprobado por José Gregorio el 10/12/2026 como estándar permanente).** Layout en **3 columnas** dentro de recuadro técnico:
+  1. **Izquierda:** Despiece oficial Fueltools numerado de arriba hacia abajo (`1` → `N`) en orden de montaje, unido por línea vertical guía, con miniatura limpia de cada componente, código en MAYÚSCULAS, alcance (`Full` / `Half`), descripción en español, cotas en mm y equivalencia **ASNU** cuando aplique.
   2. **Centro:** Fotografía de estudio limpia del producto armado + pie **`Estándar Visual Fueltools`**.
   3. **Derecha:** Plano topológico 2D acotado (líneas negras sobre blanco, con pines rojos numerados `#DF0A15` arrastrables/editables en el punto exacto de montaje) + Bloque de Identificación inferior derecho (código repetido, fabricante base, tipo/tobera, kits oficiales y cotas clave).
+- **Imágenes de Kits de Servicio (`KIT...` / `KITG...` `-XF`, `-XH`, `-1F`, `-1H` y `_05_kit`):**
+  Composición determinística a `1200×1200 px · 300 DPI` (estudio `#FFFFFF` con sombra de piso en perspectiva + transparente RGBA) ensamblada a partir de la **caja oficial Fueltools aprobada** ([`resources/caja_fueltools_master_transparent.png`](./resources/caja_fueltools_master_transparent.png) / [`resources/caja_fueltools_master.png`](./resources/caja_fueltools_master.png) — **Modelo 1 Carbon & Racing Red con eslogan `The Real Boost !`**, aprobado por José Gregorio el 10/12/2026) ubicada en vista 3D a ¾ en el cuadrante superior izquierdo + los recortes transparentes verificados de cada componente individual (`MF`, `S`, `PP`, `MP`, `CLP`) al frente y derecha, garantizando **conteo exacto de piezas** y consistencia visual 100 % idéntica al despiece. La versión con caja se archiva como `_01_main` / `_01_transparent` y la versión de piezas solas sin caja (cuando se requiera) como `_02_sin_caja`.
 - **Variante B — Componentes Sueltos (`MF`, `S`, `PP`, `MP`, `CLP`) y Otros Productos:**
   Mismo encabezado oficial (logo `FT FUELTOOLS` izquierda + código en MAYÚSCULAS arriba a la derecha) y mismo pie de página; cuerpo con foto de estudio `1200×1200`, cotas dimensionales (`ID × OD × H`), material/color (Pantone si aplica), morfologías `@INJXXXXX` compatibles y kits donde aplica.
 
@@ -99,3 +102,5 @@ Guardar los entregables aprobados en la estructura oficial de Drive (`01_Product
 - `[CÓDIGO]_01_transparent_1200x1200_300DPI.png`
 - `[CÓDIGO]_Ficha_Tecnica_Fueltools.png` / `.html`
 - `[CÓDIGO]_CAD_2D_clean.png` (cuando aplique)
+- **Regla de archivado individual de piezas (instrucción JG 2026-12-10):** toda imagen individual de componente (`MF`, `S`, `PP`, `MP`, `CLP`) que se limpie o edite durante el montaje de un inyector o kit debe archivarse **también en la carpeta individual de esa pieza** (`01_Productos/[CÓDIGO_PIEZA]/` y `03_Banco_Imagenes_Estandarizadas/03_Componentes_Sueltos/[CÓDIGO_PIEZA]/`) para reutilización inmediata en futuras morfologías.
+- **Equivalencias ASNU:** registrar siempre los códigos ASNU pertinentes en el maestro técnico y fichas internas (`01_Maestro_Morfologia_y_Kits_Fueltools` y `FT_Ficha_Tecnica_[CÓDIGO]`).
