@@ -4,34 +4,69 @@
 
 | Responsable | Rol / Área principal | Empresa(s) | Correo electrónico | Canal preferido |
 | :--- | :--- | :--- | :--- | :--- |
-| **Odelis Gómez** | *Por definir* | *Por definir* | *Por definir* | *Por definir* |
-| **Fernando Guevara** | *Por definir* | *Por definir* | *Por definir* | *Por definir* |
-| **Sirvelis Requena** | *Por definir* | *Por definir* | *Por definir* | *Por definir* |
-| **Frederick Moreno** | *Por definir* | *Por definir* | *Por definir* | *Por definir* |
-| **Elías Cerero** | *Por definir* | *Por definir* | *Por definir* | *Por definir* |
+| **Odelis Gómez** | **Actual:** Administradora general del grupo (esposa de Dirección); dirige el **Núcleo Único Administrativo y Contable** (en formación). **Proyección (< mediados 2027):** Delegar la operación directa de administración/contabilidad y asumir la **Dirección / Gerencia General** del grupo (cargo actual de José Cerero). | Todas (FT, YK, PR, Alianza, JFC) | `odelis_gomez@hotmail.com` | Gmail / WhatsApp |
+| **Frederick Moreno** | **JFC Autopartes, C.A.:** Dueño / accionista mayoritario. **Soluciones Industriales Alianza, C.A.:** Director y Gerente de Operaciones. **Tecnología (grupo):** Estudia Ingeniería en Sistemas, impulsa la integración tecnológica de la empresa; proyección a futuro como **Gerente de Tecnología** (o cargo similar). | Soluciones Industriales Alianza, C.A.; JFC Autopartes, C.A. (y soporte tecnológico del grupo) | `fredderickjms@gmail.com` | Gmail / WhatsApp |
+| **Fernando Guevara** | **Contador.** **Actual (en transición a automatización):** Control de stock (mínimos de compra y venta), coordinación logística de almacén, gestión en **PSK** (costos, precios de venta, cuándo/cuánto comprar y tiempos de despacho). **Proyecto Contabilidad (con Odelis Gómez):** Implementar y homologar la **plataforma fiscal** y la **plataforma gerencial (no fiscal)** de todas las empresas. | Todas (FT, YK, PR, Alianza, JFC) | `logisticajekcar@gmail.com` | Gmail / WhatsApp |
+| **Sirvelis Requena** | **Actual:** Supervisora de Ventas. **Proyección:** Escalar a un rol equivalente a **Gerente de Ventas** (título por definir, adaptado a un modelo donde gran parte de la gestión tradicional de ventas se automatizará). | *Por confirmar (ventas del grupo)* | `supventasfueltools@gmail.com` (`sireque02@gmail.com`) | Gmail / WhatsApp |
+| **Elías Cerero** | Hijo de Dirección; próximo **socio** en **Distribuidora YAKO Autopartes, C.A.** **Actual (en transición):** Dirige YAKO ejerciendo funciones operativas de encargado de tienda (objetivo: sacarlo pronto de ese rol operativo directo). **Publicidad:** Lleva toda la parte publicitaria del **Consorcio Potente en general**. | Distribuidora YAKO Autopartes, C.A. (dirección actual) y **todo el Consorcio Potente** (publicidad) | `eliascraft20@gmail.com` | Gmail / WhatsApp |
 
 ---
 
-## 2. Portafolio del Consorcio Potente (Empresas y Objetivos)
+## 2. Modelo de Negocio y Portafolio del Grupo / Consorcio Potente
 
-> Sección lista para documentar la visión del Consorcio Potente y los objetivos por cada empresa.
+- **Especialidad principal:** Inyección de combustible (repuestos, insumos y venta de máquinas / laboratorios para prueba de inyectores).
+- **Estructura comercial:** Operación integrada en tres niveles de comercialización: **al detal**, **al mayor** y **al gran mayor**.
+- **Soporte industrial y logístico:** Fabricación propia de líquidos químicos y preparación de empaques / operación de galpón a través de **Soluciones Industriales Alianza, C.A.**
 
-| Empresa | Líder / Responsable | Objetivo prioritario actual | Próximo hito | Fecha límite | Estatus |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| *Empresa 1 (por definir)* | — | — | — | — | 🟡 Pendiente |
+| Prefijo | Razón Social | Rol en el modelo / Liderazgo | Objetivo prioritario actual | Próximo hito | Fecha límite | Estatus |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **FT** | **Fueltools, C.A.** | **Venta al mayor:** sus clientes principales son **ventas de repuestos** y **talleres de vehículos** · Adm: Odelis Gómez | *Por definir* | — | — | 🟡 En definición |
+| **YK** | **Distribuidora YAKO Autopartes, C.A.** | **Venta al detal** · Dirección actual / próximo socio: **Elías Cerero** · Adm: Odelis Gómez | Liberar a Elías del rol directo de encargado de tienda y consolidar su rol de socio *(objetivos comerciales por definir)* | Revisar perfiles de cargo | Semana del 14/12/2026 | 🟡 En definición |
+| **PR** | **Distribuidora Puente Real, C.A.** | **Venta al gran mayor** · Adm: Odelis Gómez | *Por definir* | — | — | 🟡 En definición |
+| **AL** | **Soluciones Industriales Alianza, C.A.** | **Fabricante de químicos y gestor logístico (galpón / empaques):** fabrica líquido para prueba de inyectores, líquido para limpieza en tinas ultrasónicas y jabón líquido lavaplatos/afines · Dir. y Gte. Operaciones: **Frederick Moreno** · Adm: Odelis Gómez | *Por definir* | — | — | 🟡 En definición |
+| **JFC** | **JFC Autopartes, C.A.** | **Venta al detal** · Accionista mayoritario: **Frederick Moreno**; socio minoritario: José Cerero · Adm: Odelis Gómez | *Por definir* | — | — | 🟡 En definición |
 
 ---
 
-## 3. Cadencia de Reuniones
+## 3. Frentes Transversales / Proyectos de Reorganización
+
+| Proyecto | Líder | Alcance | Objetivo | Estatus |
+| :--- | :--- | :--- | :--- | :--- |
+| **Transición a Dirección / Gerencia General (Meta: mediados 2027)** | **José Cerero** y **Odelis Gómez** | Todo el Consorcio Potente | Preparar el relevo antes de mediados de 2027: Odelis entrega la operación directa administrativa/contable a su equipo y asume la **Dirección / Gerencia General**, liberando a José para proyectos estratégicos más grandes. | 🎯 Meta Norte (Jun 2027) |
+| **Núcleo Único Administrativo y Contable (Fiscal y Gerencial)** | **Odelis Gómez** (con **Fernando Guevara**) | Todas las empresas del grupo (FT, YK, PR, AL, JFC) | Centralizar la administración y contabilidad de las 5 empresas en un solo núcleo dirigido por Odelis Gómez, e implementar/homologar la **plataforma fiscal** y la **plataforma gerencial (no fiscal)**. | 🟡 En estructuración |
+| **Gestión de Recursos, Flujo de Caja, Presupuesto y Compras (China)** | **Odelis Gómez** y **José Cerero** *(con apoyo de Fernando Guevara en mínimos y tiempos de compra)* | Todas las empresas del grupo | Corregir la debilidad histórica de sobrestock y descalce de tiempos de compra (especialmente proveedores de China, con **tránsito de 60–70+ días**): fortalecer la gestión administrativa de recursos, asegurar el **cumplimiento del flujo de caja y presupuesto**, monitorear **existencias vs. mínimos en PSK** y reservar oportunamente el capital para reórdenes planificados sin quiebres de stock (cruzando PSK + Control Maestro de Compras China + pestañas de Previsiones en Presupuesto). | 🔴 Prioridad alta |
+| **Revisión y formalización de perfiles de cargo** | **José Cerero** (con Sala Situacional) | Todas las empresas del grupo | Subir y revisar los perfiles de cargo existentes (encargado de tienda, gerencia comercial automatizada, tecnología, etc.) para homologar roles y transición de Elías. | 🟡 Por subir perfiles |
+| **Plataforma Comercial Unificada, Cuotas por Producto (PSK) y Atención al Cliente (GoHighLevel)** | **José Cerero** y **Sirvelis Requena** *(apoyo: Frederick, Fernando, Elías)* | Todas las empresas comerciales (PR, FT, YK, JFC) | (1) Consolidar catálogos, webs e interfaz única de ventas sin fricción (detal, mayor y gran mayor) integrada con **GoHighLevel (GHL)**. (2) **Monitorear en tiempo casi real las cuotas por asesora y por producto** desde **PSK MySQL** y cruzarlas con **GHL** (tiempos de respuesta, detección de clientes insatisfechos, seguimiento) para emitir la **evaluación final integral** en la reunión mensual del día 27. | 🟡 En curso *(conexión GHL 14–15 Dic)* |
+| **Sistema Administrativo Propio sobre Base de Datos PSK (Operación Lean 2027)** | **José Cerero** y **Frederick Moreno** *(con apoyo de Fernando Guevara)* | Todas las empresas que usan PSK | Operar 2027 con el mínimo personal posible mediante automatización: mapear la arquitectura de la base de datos MySQL de **PSK** para sustituir gradualmente su front-end actual por pantallas modernas, personalizadas y eficientes (Fase 1: mapeo y pantallas de consulta/gerencia en solo lectura; Fase 2: escritura validada en entorno de pruebas resguardando integridad fiscal y correlativos). | 🟡 En diseño |
+
+---
+
+## 4. Cadencia de Reuniones
 
 | Reunión | Frecuencia | Día y hora | Participantes | Fuente de verificación |
 | :--- | :--- | :--- | :--- | :--- |
-| *Por definir* | — | — | — | — |
+| **Sincronización Operativa Semanal** | Semanal | **Lunes 8:30 AM** *(meta: 30 min)* | **Todo el equipo:** José Cerero, Odelis Gómez, Frederick Moreno, Sirvelis Requena, Fernando Guevara y Elías Cerero | Registro de acuerdos, incidencias de clientes/despacho y logística |
+| **Flujo de Caja Semanal — YAKO** | Semanal | **Lunes 1:30 PM** | José Cerero y **Elías Cerero** *(confirmar si participa Odelis Gómez)* | Flujo de caja semanal de Distribuidora YAKO Autopartes, C.A. |
+| **Flujo de Caja Semanal — Fueltools** | Semanal | **Lunes 2:30 PM** | José Cerero *(confirmar participantes — ej. Odelis Gómez)* | Flujo de caja semanal de Fueltools, C.A. |
+| **Planificación de Compras, Stock y Llegadas** | Semanal | **Martes 8:30 AM** | José Cerero y **Fernando Guevara** *(con reporte de requerimientos de caja hacia Odelis Gómez)* | **Control Maestro de Compras China** (Sheets) + **PSK MySQL** (stock y mínimos) |
+| **Reunión de Publicidad** | Semanal | **Viernes 10:00 AM** | José Cerero, **Elías Cerero** y **Sirvelis Requena** | Campañas, contenido y alineación publicidad–ventas del Consorcio |
+| **Evaluación y Cuotas de Ventas** | Mensual | **Día 27 de cada mes** *(hora por confirmar)* | José Cerero, **Sirvelis Requena** y **Fernando Guevara** (auxiliar) | **PSK MySQL** (ventas por vendedora, cumplimiento del mes y metas del mes siguiente) |
 
 ---
 
-## 4. Registro Activo de Acuerdos
+## 5. Registro Activo de Acuerdos
 
 | ID | Fecha reunión | Empresa / Frente | Acuerdo / Entregable | Responsable | Fecha límite | Estatus | Reprogramaciones |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | — | — | *Sin acuerdos registrados todavía* | — | — | — | 0 |
+| **SS-001** | 2026-12-11 | Consorcio Potente (RRHH) | Entregar/subir los **perfiles de cargo del personal en general** para revisión en Sala Situacional | **José Cerero** | Semana del 14/12/2026 | 🟡 Pendiente | 0 |
+| **SS-002** | 2026-12-11 | Consorcio Potente (Estrategia) | Entregar/subir la **Misión y Visión de cada una de las 5 empresas** para alinear metas y seguimiento | **José Cerero** | Semana del 14/12/2026 | 🟡 Pendiente | 0 |
+| **SS-003** | 2026-12-11 | Finanzas (YAKO y Fueltools) | Subir **fotos de los flujos de caja de YAKO y Fueltools** para analizar estructura y proponer ajustes | **José Cerero** | Por subir | 🟡 Pendiente | 0 |
+| **SS-004** | 2026-12-13 | Personal | **Pagar a Cheo Primo los panes de jamón** | **José Cerero** | **2026-12-13 · 6:00 PM (Hoy)** | 🔴 Para hoy | 0 |
+| **SS-005** | 2026-12-14 | Fueltools / Compras China (`CR:86404`) | **Cierre de `CR:86404` (`PI-JVC20261023` / `FT-IMP-2026-016`, 30.000 `S001` Viton Verde, 50 lb):** confirmar entrega física en almacén, ejecutar pago de **$299,50 USD** a Mundo Cargo (`Zelle arturoborgo@gmail.com` / Bancamiga / efectivo; tarifa `$5,99/lb` conforme), cargar **Registro de compra** en PSK para cierre y confirmar corrección de etiqueta con Amay (`JEKCAR` → `FUELTOOLS`) | **Odelis Gómez** *(apoyo almacén/PSK: Fernando Guevara)* | **2026-12-14 · 8:30 AM** *(Reunión Semanal; pago en Flujo de Caja 2:30 PM)* | 🔴 Para mañana | 0 |
+| **SS-006** | 2026-12-14 | Fueltools / Compras China (`CR:86711`) | **Identificación de 3.ª caja en `CR:86711` (`QUO-202611-22466` / `26667016-026BL`, 3 cj / 68 lb en Miami):** validar a qué compra/envío corresponde la caja adicional `10×7×8 in` (`~9,80 lb`, guía FedEx `385633167432`, rótulo `MUNDO CARGO JOSE CERERO`) y monitorear despacho Miami → Venezuela (est. total M.C. **$407,32 USD** a `$5,99/lb`) | **Odelis Gómez** *(cruce con José Cerero y Fernando Guevara)* | **2026-12-14 · 8:30 AM** *(Sincronización Operativa Semanal)* | 🔴 Para mañana | 0 |
+| **SS-007** | 2026-12-14 | Fueltools / Compras China (`CR:86962`) | **Seguimiento y provisión de caja `CR:86962` (`QUO-202611-22282` / `26667016-026BF`, 3 cj / 95 lb en Miami):** monitorear salida Miami → Venezuela, auditar liquidación real de Mundo Cargo contra tarifa base `$5,99/lb` y prever flujo de caja por **$569,05 USD** estimados | **Odelis Gómez** *(apoyo logística: Fernando Guevara)* | **2026-12-14 · 8:30 AM** *(Sincronización Operativa Semanal)* | 🟡 En seguimiento | 0 |
+| **SS-008** | 2026-12-14 | Núcleo Único Administrativo y Contable (Director Contable IA) | **Reunión de arranque de los 4 (José Cerero, Odelis Gómez, Fernando Guevara y Director Contable IA):** alinear la puesta en marcha del **Director Contable** usando el acceso a **PSK MySQL**, mapear fuentes de datos reales (gastos, bancos, nómina e impuestos) vs. PSK, integrar la regla de **reorden y reserva de caja China (lead time 60–70+ días cruzado contra stock mínimo en PSK y Control Maestro de Compras China)** en `Previsiones de Compra` / `Previsiones de Arribo y Venta`, validar ajustes de `Presupuesto Fueltools` e iniciar la plataforma fiscal y gerencial | **José Cerero** *(convoca a Odelis Gómez y Fernando Guevara)* | **2026-12-14** *(fijar hora en Sincronización 8:30 AM o bloque Flujo de Caja 2:30 PM)* | 🔴 Para mañana | 0 |
+| **SS-009** | 2026-12-14 | Núcleo Único Administrativo y Contable (Plan de Cuentas v2) | **Seguimiento de revisión de `Plan_de_Cuentas_Propuesto_Consorcio_Potente_v2.xlsx`:** preguntar a **Odelis Gómez** y **Fernando Guevara** si ya revisaron el archivo subido en `001 Compartido Odelis Fernando Jose Gregorio` y recoger sus decisiones en la pestaña **Resumen de Cambios** para fijar el estándar contable | **José Cerero** *(seguimiento a Odelis Gómez y Fernando Guevara)* | **2026-12-15 · 12:00 PM (Mediodía)** | 🔴 Para mañana | 0 |
+| **SS-009** | 2026-12-13 | Fueltools / Compras China (FOB Auto Parts) | **Definir pagos y embarques pendientes con FOB Auto Parts (Shannon) y pedir actualización de fletes en las órdenes listas a despachar** (`026AW`, `026BH`, `026AX`, `026AZ+026BE`; más `026BJ` con reclamo `-$120` y `026BK`). *(Actualizado 13-Dic: `QUO-202612-22601` ya pagada Ref. `V35G47NDV`; racores **`QUO-202612-22640` FREGO** aprobados y en fabricación en 4 renglones / 2.000 pz / `$1.233,90 EXW`, pago est. sem. 04-Ene-2027)* | **José Cerero** *(apoyo flujo de caja: Odelis Gómez)* | **2026-12-14 (Mañana)** | 🔴 Para mañana | 1 |
+| **SS-010** | 2026-12-13 | Consorcio Potente / Google Drive y Compras China | **Sincronización y matriz de permisos por correos institucionales de área + Buzón de Archivo IA (`00_Bandeja_de_Entrada_IA`) + reestructuración de Google Drive:** propuesta lista en `propuesta-drive-y-permisos-SS010.md`; **en espera** de crear los correos institucionales por área antes de aplicar permisos y mover carpetas | **José Cerero, Odelis Gómez y Fernando Guevara** | **En espera de correos institucionales** *(revisión hoy 14-Dic)* | ⏸️ En espera | 0 |
+| **SS-011** | 2026-12-14 | Comercial / Tecnología (`GoHighLevel` + `PSK`) | **Terminar conexión con GoHighLevel (GHL)** (capa de atención al cliente: tiempos de respuesta, detección de insatisfacción y seguimiento CRM) para cruzarla con **PSK MySQL** (cuotas por asesora y por producto) y alimentar la evaluación final de asesoras | **José Cerero** *(apoyo técnico: Frederick Moreno; comercial: Sirvelis Requena)* | **2026-12-14 / 15-Dic** | 🔴 Hoy–Mañana | 0 |

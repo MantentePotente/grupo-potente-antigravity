@@ -71,8 +71,9 @@ Esta habilidad centraliza todas las reglas, proveedores verificados, cuentas de 
    - (2) Costos y precios unitarios contra tarifas base/históricas + verificación aritmética (`Cantidad × Precio Unitario = Subtotal` y Total).
    - (3) Correspondencia exacta de cantidades y cumplimiento de MOQ.
 5. **Reclamos de precios y notas de crédito:** Registrar sobrecostos frente a tarifas acordadas/históricas para reclamo con el proveedor (ej. `+$120,00 USD` en `26667016-026BJ` por renglones `S014` y `S035`; saldo a favor de `+$15,00 USD` con Yiwu Great Seal / Amay por `PI-JVC20261023`).
-6. **Nomenclatura de SKUs Fueltools:**
-   - `MF`: Microfiltros | `S`: Sellos Vitón/NBR | `PP`: Partes plásticas (`PP` + 5 dígitos) | `MP`: Partes metálicas | `CLP`: Clips | `CNC`: Conectores.
+6. **Nomenclatura de SKUs Fueltools (SIEMPRE en MAYÚSCULAS y SIN GUION):**
+   - `INJ` / `INJG`: Inyectores por morfología — cuando en catálogo Tenso/FOB figure un código **`GXXXX`** (ej. `G3002`), en Fueltools siempre lleva el prefijo **`INJ`** sin guion (**`INJG3002`**); para GDI fuera de catálogo Tenso se usa serie propia numérica **`INJG10XXX`** (ej. `INJG10050`).
+   - `MF`: Microfiltros | `S`: Sellos **Vitón (FKM)** / NBR (siempre llamar **Vitón** al material FKM; códigos sin guion como `S165`, `S166`) | `PP`: Partes plásticas (`PP` + 5 dígitos) | `MP`: Partes metálicas | `CLP`: Clips | `CNC`: Conectores eléctricos | `RAC`: Racores / Quick Connectors de combustible (esquema descriptivo sin guion: `RAC` + medida sin punto + ID manguera + `R` Recto / `C` Curvo; ej. FREGO: `RAC7898R`/`7.89-id8-straight`, `RAC7898C`/`7.89-id8-bend`, `RAC9498R`/`9.49-id8-straight`, `RAC9498C`/`9.49-id8-bend`).
    - Prioridad presupuestaria: `A` (100% prioridad, cero quiebre) → `B+` → `B` → `C` (vetado).
 7. **Formato manual (`FT-FOR-CMP-001`):** Llenado a mano en 1 hoja Carta vertical con pie discreto abajo a la derecha: `Código: FT-FOR-CMP-001 | Versión 1.0 (Nov 2026)`.
 

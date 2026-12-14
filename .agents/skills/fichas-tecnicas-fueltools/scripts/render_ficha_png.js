@@ -165,35 +165,42 @@ function run(argv) {
   // Column 1: Despiece Oficial Fueltools
   drawText("DESPIECE OFICIAL FUELTOOLS", 106, 214, 16, "bold", "#737373", "left", null, H);
   var count = parts.length;
-  var startY = 278;
-  var spacing = Math.min(205, Math.floor(600 / Math.max(1, count)));
+  var startY = count >= 6 ? 248 : 272;
+  var availH = count >= 6 ? 710 : 650;
+  var spacing = Math.min(205, Math.floor(availH / Math.max(1, count)));
+  var ts = Math.min(124, spacing - 14);
+  var halfTs = Math.floor(ts / 2);
 
   if (count > 1) {
-    drawRect(128, startY + 60, 2.5, (count - 1) * spacing, "#D4D4D8", H);
+    drawRect(128, startY + halfTs, 2.5, (count - 1) * spacing, "#D4D4D8", H);
   }
 
   for (var i = 0; i < count; i++) {
     var p = parts[i];
-    var cy = startY + i * spacing + 60;
-    drawPin(129, cy, String(i + 1), 19, H, false);
+    var cy = startY + i * spacing + halfTs;
+    drawPin(129, cy, String(i + 1), count >= 6 ? 17 : 19, H, false);
 
     // Thumbnail box
-    var tx = 172, ty = cy - 62, ts = 124;
+    var tx = 172, ty = cy - halfTs;
     var tPath = $.NSBezierPath.bezierPathWithRoundedRectXRadiusYRadius($.NSMakeRect(tx, H - ty - ts, ts, ts), 8, 8);
     makeColor("#FFFFFF").setFill; tPath.fill;
     makeColor("#E5E7EB").setStroke; tPath.setLineWidth(2.0); tPath.stroke;
     if (p.imgKey && paths[p.imgKey]) {
-      drawImageFit(paths[p.imgKey], tx + 8, ty + 8, ts - 16, ts - 16, H);
+      drawImageFit(paths[p.imgKey], tx + 6, ty + 6, ts - 12, ts - 12, H);
     }
 
     var pCode = String(p.code || "").toUpperCase();
     var pColor = (p.accent === "green" || pCode === "S032") ? "#047857" : "#171717";
-    var pcW = drawText(pCode, 318, cy - 48, 30, "bold", pColor, "left", null, H);
+    var textX = tx + ts + 22;
+    var codeSize = count >= 6 ? 26 : 30;
+    var nameSize = count >= 6 ? 18 : 20;
+    var dimsSize = count >= 6 ? 16 : 18;
+    var pcW = drawText(pCode, textX, cy - Math.floor(ts * 0.40), codeSize, "bold", pColor, "left", null, H);
     if (p.kitScope) {
-      drawText(p.kitScope, 318 + pcW + 14, cy - 41, 16, "bold", "#737373", "left", null, H);
+      drawText(p.kitScope, textX + pcW + 12, cy - Math.floor(ts * 0.34), 15, "bold", "#737373", "left", null, H);
     }
-    drawText(p.name || "", 318, cy - 10, 20, "medium", "#404040", "left", null, H);
-    drawText(p.dims || "", 318, cy + 20, 18, "regular", "#737373", "left", "Menlo", H);
+    drawText(p.name || "", textX, cy - Math.floor(ts * 0.08), nameSize, "medium", "#404040", "left", null, H);
+    drawText(p.dims || "", textX, cy + Math.floor(ts * 0.20), dimsSize, "regular", "#737373", "left", "Menlo", H);
   }
 
   // Column 2: Main Studio Photo (Clean, Zero Overlay Badges) + Caption
